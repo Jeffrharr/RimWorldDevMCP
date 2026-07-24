@@ -1,0 +1,22 @@
+[project]
+name = "rimworld-dev-mcp"
+version = "0.1.0"
+description = "MCP server + CLI to drive RimWorld dev-actions against a live game."
+requires-python = ">=3.10"
+# Only the MCP server needs fastmcp; the CLI and transport are stdlib-only, so the file-queue can be
+# exercised (and tested) on a bare interpreter without installing anything.
+dependencies = ["fastmcp>=2.0"]
+
+[project.scripts]
+rwdev = "rimworld_dev_mcp.cli:main"
+rimworld-dev-mcp = "rimworld_dev_mcp.server:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["rimworld_dev_mcp"]
