@@ -86,6 +86,21 @@ python3 -m unittest discover -s tests      # stdlib only, no game needed
 Covers request/response correlation, timeout cleanup, heartbeat staleness, and case-insensitive
 parsing against an in-thread fake listener.
 
+### End-to-end smoke test (`scripts/live_smoke.sh`)
+
+Proves the whole loop against a real game. With RimWorld **closed**, it deploys the harness, arms the
+channel via the settings file, launches a throwaway `-quicktest` colony (with crash-retry), drives
+`rwdev` through status / catalog / screenshot / set-time / dev-action, checks each produced a real
+result, then restores everything it touched.
+
+```bash
+scripts/live_smoke.sh
+# verify an unmerged harness build:  RWTH_HARNESS_REPO=/path/to/worktree scripts/live_smoke.sh
+```
+
+It refuses to run while a real RimWorld is open (ignoring defunct/zombie processes) so it can't
+disturb a live game.
+
 ## Limits (v1)
 
 - **Companion-only** — talks to a running game; doesn't launch one. Use the harness batch runner for
